@@ -1,5 +1,5 @@
 import { Component, OnDestroy } from '@angular/core';
-import { riseAnimation } from '../common/animations/rise.animation';
+import { riseAnimation } from '../../common/animations/rise.animation';
 
 const PORTFOLIO_ITEM_LIFE_MS = 4000;
 
