@@ -1,14 +1,14 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 html,
 body {
   height: 100%;
+  width: 100%;
 }
 
 body {
   background-color: #0d1117;
+  color: #f8fafc;
 }
 
 /* FONTS */
@@ -19,11 +19,30 @@ body {
   src: url("./assets/fonts/mona-sans/MonaSans.woff2") format("woff2");
 }
 
-/* GLOBAL CLASSES */
-.topographic {
-  background-image: url("./assets/images/topo_square.png");
+/* TAILWIND CONFIGURATIONS */
+@theme {
+  --font-mona: "MonaSans", "sans-serif";
+  --color-gradient-accent: linear-gradient(
+    to bottom right,
+    #0076ff,
+    #af52de,
+    #ff5e3a
+  );
 }
 
+@layer components {
+  .text-gradient-accent {
+    background-image: var(--color-gradient-accent);
+    background-clip: text;
+    color: transparent;
+
+    /* Safari */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* GLOBAL CLASSES */
 .link {
   color: #2bbffd;
   cursor: pointer;
@@ -32,3 +51,65 @@ body {
 .link:hover {
   color: #66d1ff;
 }
+
+.topographic {
+  position: relative; /* Needed for absolute positioning of ::before */
+  isolation: isolate; /* Creates a stacking context for z-index */
+  overflow: hidden; /* Prevents potential pseudo-element overflow */
+}
+
+.topographic::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* Cover the entire parent */
+  z-index: -1; /* Position behind parent's content */
+
+  /* --- 1. Define the Content to Show: The Gradient --- */
+  background-image: radial-gradient(
+    ellipse farthest-corner at center,
+    #ffffff00 0%,
+    #ffffff00 50%,
+    #ffffff10 85%,
+    #0076ff30 90%,
+    #af52de30 95%,
+    #ff5e3a30 100%
+  );
+
+  /* --- 2. Define the Mask: Your SVG Pattern --- */
+  /* Use the SVG file with the black pattern */
+  mask-image: radial-gradient(
+      ellipse farthest-corner at center,
+      black 0%,
+      black 100%
+    ),
+    url("/assets/images/topographic-pattern.svg"); /* <<< UPDATE THIS PATH */
+
+  /* --- 3. Control Mask Behavior --- */
+  /* Ensure the mask repeats like a pattern */
+  mask-repeat: no-repeat, repeat;
+  -webkit-mask-repeat: repeat;
+
+  /* Use the SVG's intrinsic size for the mask tiles */
+  mask-size: cover, auto; /* or specify dimensions e.g., 600px 600px */
+  -webkit-mask-size: auto;
+
+  /* Define how the mask works: Use Alpha Channel */
+  /* Opaque areas in SVG (your black lines) reveal the gradient */
+  /* Transparent areas in SVG hide the gradient */
+  mask-mode: alpha, alpha;
+  -webkit-mask-mode: alpha; /* Explicitly setting, often the default for image masks */
+
+  mask-position: center, center;
+  -webkit-mask-position: center, center;
+
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+/* .topographic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/assets/images/topographic-pattern.svg");
+} */
