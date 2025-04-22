@@ -16,10 +16,10 @@
     ellipse farthest-corner at center,
     #ffffff00 0%,
     #ffffff00 50%,
-    #ffffff10 85%,
-    #0076ff30 90%,
-    #af52de30 95%,
-    #ff5e3a30 100%
+    #ffffff10 79%,
+    #0076ff40 86%,
+    #af52de50 93%,
+    #ff5e3a60 100%
   );
 
   /* --- 2. Define the Mask: Your SVG Pattern --- */
@@ -29,7 +29,7 @@
       black 0%,
       black 100%
     ),
-    url("/assets/images/topographic-pattern.svg"); /* <<< UPDATE THIS PATH */
+    url("/assets/images/graph-paper-pattern.svg"); /* <<< UPDATE THIS PATH */
 
   /* --- 3. Control Mask Behavior --- */
   /* Ensure the mask repeats like a pattern */
