@@ -8,8 +8,8 @@ describe('WorkInProgressComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [WorkInProgressComponent]
-    });
+    imports: [WorkInProgressComponent]
+});
     fixture = TestBed.createComponent(WorkInProgressComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

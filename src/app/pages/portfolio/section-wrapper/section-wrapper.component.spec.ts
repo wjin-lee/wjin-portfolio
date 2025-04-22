@@ -8,8 +8,8 @@ describe('SectionWrapperComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [SectionWrapperComponent]
-    });
+    imports: [SectionWrapperComponent]
+});
     fixture = TestBed.createComponent(SectionWrapperComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
