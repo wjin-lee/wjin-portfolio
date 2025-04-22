@@ -60,10 +60,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "wjin-portfolio:build:production"
+              "buildTarget": "wjin-portfolio:build:production"
             },
             "development": {
-              "browserTarget": "wjin-portfolio:build:development"
+              "buildTarget": "wjin-portfolio:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -71,7 +71,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "wjin-portfolio:build"
+            "buildTarget": "wjin-portfolio:build"
           }
         },
         "test": {
