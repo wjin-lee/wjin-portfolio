@@ -5,6 +5,7 @@ import { PortfolioComponent } from './pages/portfolio/portfolio.component';
 
 const routes: Routes = [
   { path: '', component: PortfolioComponent },
+  { path: 'my-failures', component: WorkInProgressComponent },
   { path: '**', component: WorkInProgressComponent },
 ];
 

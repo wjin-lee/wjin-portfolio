@@ -46,6 +46,7 @@ body {
 .link {
   color: #2bbffd;
   cursor: pointer;
+  text-decoration-line: underline;
 }
 
 .link:hover {
