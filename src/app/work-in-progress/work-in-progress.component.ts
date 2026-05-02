@@ -1,5 +1,4 @@
 import { Component, OnDestroy } from '@angular/core';
-import { riseAnimation } from '../../common/animations/rise.animation';
 
 const PORTFOLIO_ITEM_LIFE_MS = 4000;
 
@@ -7,7 +6,6 @@ const PORTFOLIO_ITEM_LIFE_MS = 4000;
   selector: 'app-work-in-progress',
   templateUrl: './work-in-progress.component.html',
   styleUrls: ['./work-in-progress.component.css'],
-  animations: [riseAnimation(300, 100)],
 })
 export class WorkInProgressComponent implements OnDestroy {
   private portfolioCycleRef;

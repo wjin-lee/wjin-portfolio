@@ -24,12 +24,9 @@
 
   /* --- 2. Define the Mask: Your SVG Pattern --- */
   /* Use the SVG file with the black pattern */
-  mask-image: radial-gradient(
-      ellipse farthest-corner at center,
-      black 0%,
-      black 100%
-    ),
-    url("/assets/images/graph-paper-pattern.svg"); /* <<< UPDATE THIS PATH */
+  mask-image:
+    radial-gradient(ellipse farthest-corner at center, black 0%, black 100%),
+    url("/assets/images/graph-paper-pattern.svg");
 
   /* --- 3. Control Mask Behavior --- */
   /* Ensure the mask repeats like a pattern */

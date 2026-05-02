@@ -1,0 +1,29 @@
+.rise-in {
+  animation: rise-in-keyframes var(--enter-ms, 300ms) ease-out both;
+}
+
+@keyframes rise-in-keyframes {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-out {
+  animation: rise-out-keyframes var(--exit-ms, 300ms) ease-in both;
+}
+
+@keyframes rise-out-keyframes {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}

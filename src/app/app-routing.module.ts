@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { WorkInProgressComponent } from './features/work-in-progress/work-in-progress.component';
-import { PortfolioComponent } from './pages/portfolio/portfolio.component';
+import { LandingComponent } from './landing/landing.component';
+import { WorkInProgressComponent } from './work-in-progress/work-in-progress.component';
 
 const routes: Routes = [
-  { path: '', component: PortfolioComponent },
+  { path: '', component: LandingComponent },
   { path: 'my-failures', component: WorkInProgressComponent },
   { path: '**', component: WorkInProgressComponent },
 ];
